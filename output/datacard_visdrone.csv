@@ -1,0 +1,14 @@
+field,value
+Dataset,VisDrone2019-DET
+Role in study,Primary benchmark (protocol v1.0)
+Train images,6471
+Val (eval) images,548
+Classes,10
+Train instances,343197
+Val instances,38759
+"Class imbalance (max/min, train)",44.6
+Image size (training),640 (protocol v1.0)
+License / access,"VisDrone (AISKYEYE, academic use); mirrors: ultralytics assets"
+Preprocessing,"score==1, cat 1-10 kept, boxes clipped+normalized (this notebook)"
+Split hash (train),da19923e53e22f3af7fd28dd3fc0f2ce...
+Split hash (val),1dd2011d6584aea7ae415ea17e4ac9b2...

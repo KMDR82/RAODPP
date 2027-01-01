@@ -1,0 +1,22 @@
+arms without runs on uavdt, skipped: ['p2head']
+cost = energy (J/frame) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 0.209-0.506 J/frame  (3 points: 0.20, 0.26, 0.51)
+capacity    covers 0.444-0.647 J/frame  (2 points: 0.44, 0.66)
+
+resolution vs capacity  over 0.444-0.506 J/frame
+  mean difference (resolution - capacity) = +0.0148 [+0.0089, +0.0196]  p=0.0425
+  at the low end  (0.444): +0.0182
+  at the high end (0.506): +0.0113
+  -> ARM resolution ahead (practically relevant)
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j
+exp                               
+R640     0.1518   4.5593    0.2007
+S640     0.1678   4.7428    0.4416
+R960     0.1783   5.1390    0.2623
+S960     0.2009   5.2718    0.6520
+R1280    0.1897   6.8158    0.5235
+
+written: output/figdata/iso_uavdt_energy_curve.csv

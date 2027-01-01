@@ -1,0 +1,22 @@
+arms without runs on uavdt, skipped: ['p2head']
+cost = latency (ms) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 4.579-5.979 ms  (3 points: 4.55, 5.15, 5.98)
+capacity    covers 4.768-5.203 ms  (2 points: 4.77, 5.28)
+
+resolution vs capacity  over 4.768-5.203 ms
+  mean difference (resolution - capacity) = -0.0110 [-0.0211, -0.0053]  p=0.1628
+  at the low end  (4.768): -0.0075
+  at the high end (5.203): -0.0162
+  -> ARM capacity ahead (practically relevant)
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j
+exp                               
+R640     0.1518   4.5593    0.2007
+S640     0.1678   4.7428    0.4416
+R960     0.1783   5.1390    0.2623
+S960     0.2009   5.2718    0.6520
+R1280    0.1897   6.4525    0.4830
+
+written: output/figdata/iso_uavdt_latency_curve.csv

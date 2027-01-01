@@ -1,0 +1,8 @@
+split,class,objects,files_containing
+train,car,394633,23560
+train,truck,17491,9322
+train,bus,10787,5609
+test,car,361055,16580
+test,vehicle,37084,37084
+test,truck,7595,5273
+test,bus,7234,4718

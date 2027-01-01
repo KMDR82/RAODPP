@@ -1,0 +1,38 @@
+cost = energy (J/frame) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 0.289-0.765 J/frame  (4 points: 0.29, 0.40, 0.56, 0.80)
+capacity    covers 0.474-1.058 J/frame  (3 points: 0.47, 0.72, 1.10)
+p2head      covers 0.381-0.576 J/frame  (2 points: 0.37, 0.60)
+
+resolution vs capacity  over 0.474-0.765 J/frame
+  mean difference (resolution - capacity) = +0.0371 [+0.0360, +0.0378]  p=0.0002
+  at the low end  (0.474): +0.0502
+  at the high end (0.765): +0.0229
+  -> ARM resolution ahead (practically relevant)
+
+resolution vs p2head  over 0.381-0.576 J/frame
+  mean difference (resolution - p2head) = +0.0398 [+0.0383, +0.0418]  p=0.0007
+  at the low end  (0.381): +0.0379
+  at the high end (0.576): +0.0362
+  -> ARM resolution ahead (practically relevant)
+
+capacity vs p2head  over 0.474-0.576 J/frame
+  mean difference (capacity - p2head) = -0.0094 [-0.0104, -0.0077]  p=0.0082
+  at the low end  (0.474): -0.0100
+  at the high end (0.576): -0.0088
+  -> ARM p2head ahead (practically relevant)
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j
+exp                               
+S640     0.2239   4.9773    0.4712
+E0       0.1863   5.0015    0.2913
+R960     0.2539   5.5039    0.3921
+P640     0.2077   5.5084    0.3764
+S960     0.2951   5.6096    0.7185
+P960     0.2667   6.1667    0.5904
+R1280    0.2985   6.6076    0.5665
+R1536    0.3249   7.1621    0.7794
+S1280    0.3360   7.5068    1.0750
+
+written: output/figdata/iso_energy_curve.csv

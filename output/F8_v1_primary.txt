@@ -1,0 +1,43 @@
+metric = mAP50_95 | complete seeds = 10 | conditions = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5']
+
+=== descriptive ===
+       mean     std     min     max   n  ms_mean      fps  power_w  imgsz  J_frame  delta_vs_E0
+exp                                                                                            
+E0   0.1863  0.0015  0.1847  0.1900  10    5.001  200.244   58.265  640.0    0.291       0.0000
+E1   0.1839  0.0016  0.1819  0.1871  10      NaN      NaN      NaN  640.0      NaN      -0.0024
+E2   0.1838  0.0015  0.1819  0.1869  10      NaN      NaN      NaN  640.0      NaN      -0.0025
+E3   0.1845  0.0016  0.1821  0.1875  10      NaN      NaN      NaN  640.0      NaN      -0.0018
+E4   0.1845  0.0017  0.1821  0.1869  10      NaN      NaN      NaN  640.0      NaN      -0.0018
+E5   0.1849  0.0017  0.1820  0.1876  10      NaN      NaN      NaN  640.0      NaN      -0.0014 
+
+=== pre-registered comparisons (Holm over 4) ===
+comparison  diff_mean  ci_low  ci_high  p_primary  p_holm  cohens_d  cliffs_delta                               verdict
+   E5 - E1     0.0010  0.0006   0.0015     0.0025  0.0089    1.3110          0.36 detectable but practically negligible
+   E5 - E2     0.0011  0.0006   0.0016     0.0022  0.0089    1.3352          0.44 detectable but practically negligible
+   E5 - E3     0.0004  0.0001   0.0007     0.0347  0.0693    0.7861          0.18              no detectable difference
+   E4 - E3     0.0000 -0.0003   0.0003     0.8178  0.8178    0.0750          0.08              no detectable difference 
+
+=== exploratory (uncorrected) ===
+comparison  diff_mean  p_primary  cohens_d
+   E1 - E0    -0.0024     0.0000   -3.2271
+   E2 - E0    -0.0025     0.0000   -3.2511
+   E3 - E0    -0.0018     0.0001   -2.2161
+   E4 - E0    -0.0018     0.0010   -1.5117
+   E5 - E0    -0.0014     0.0031   -1.2657
+   E2 - E1    -0.0001     0.2040   -0.4331
+   E3 - E1     0.0006     0.0048    1.1769
+   E4 - E1     0.0007     0.0219    0.8749
+   E3 - E2     0.0007     0.0026    1.2992
+   E4 - E2     0.0008     0.0098    1.0323
+   E5 - E4     0.0003     0.0783    0.6280 
+
+=== accuracy vs cost (Pareto over mean, ms_mean, J_frame ) ===
+       mean  ms_mean  J_frame    pareto
+exp                                    
+E0   0.1863    5.001    0.291  ON FRONT 
+
+=== K1 criterion: E5 beats every equal-budget control ===
+  vs E1: FAIL
+  vs E2: FAIL
+  vs E3: FAIL
+  overall: FAIL

@@ -1,0 +1,13 @@
+field,value
+Dataset,"UAVDT (Supervisely mirror, Kaggle)"
+Role in study,"Second dataset, H2 confirmation (protocol v2.1 C4.3)"
+Split,"official sequence split, used as-is"
+Sequences,30 train / 20 val
+Frame stride,"train 5, val 9"
+Train images,4840
+Val images,1854
+Train boxes,84727
+Val boxes,42041
+Classes,"car, truck, bus"
+Split hash (train),fcc25caf4280de82d9636553d0218a37...
+Split hash (val),c536cc81398ea58e46438596cd249073...

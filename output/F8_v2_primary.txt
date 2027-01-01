@@ -1,0 +1,57 @@
+metric = mAP50_95 | complete seeds = 3 | conditions = ['E0', 'S640', 'P640', 'R960', 'P960', 'R1280', 'S960']
+
+=== descriptive ===
+         mean     std     min     max  n  ms_mean      fps  power_w   imgsz  J_frame  delta_vs_E0
+exp                                                                                              
+E0     0.1861  0.0013  0.1847  0.1872  3    5.001  200.244   58.265   640.0    0.291       0.0000
+S640   0.2239  0.0010  0.2229  0.2249  3    4.977  200.926   94.676   640.0    0.471       0.0378
+P640   0.2077  0.0010  0.2068  0.2088  3    5.508  181.544   68.335   640.0    0.376       0.0216
+R960   0.2539  0.0010  0.2527  0.2547  3    5.504  181.730   71.247   960.0    0.392       0.0677
+P960   0.2667  0.0013  0.2659  0.2681  3    6.167  162.281   95.766   960.0    0.591       0.0805
+R1280  0.2985  0.0009  0.2975  0.2991  3    6.608  151.736   85.851  1280.0    0.567       0.1124
+S960   0.2951  0.0010  0.2942  0.2962  3    5.610  178.466  128.145   960.0    0.719       0.1089 
+
+=== pre-registered comparisons (Holm over 4) ===
+  comparison  diff_mean  ci_low  ci_high  p_primary  p_holm  cohens_d  cliffs_delta                               verdict
+ R960 - S640     0.0300  0.0288   0.0314     0.0006  0.0014   23.1559           1.0  significant and practically relevant
+R1280 - S960     0.0034  0.0026   0.0047     0.0338  0.0338    3.0619           1.0 detectable but practically negligible
+ R960 - P640     0.0462  0.0452   0.0479     0.0003  0.0014   30.8616           1.0  significant and practically relevant
+R1280 - P960     0.0318  0.0310   0.0331     0.0004  0.0014   29.4680           1.0  significant and practically relevant 
+
+=== exploratory (uncorrected) ===
+  comparison  diff_mean  p_primary  cohens_d
+   S640 - E0     0.0378     0.0005   26.4060
+   P640 - E0     0.0216     0.0021   12.5601
+   R960 - E0     0.0677     0.0000  270.3686
+   P960 - E0     0.0805     0.0000   89.6128
+  R1280 - E0     0.1124     0.0001   67.0587
+   S960 - E0     0.1089     0.0000  180.4255
+ P640 - S640    -0.0162     0.0051   -8.0243
+ P960 - S640     0.0428     0.0001   59.3296
+R1280 - S640     0.0746     0.0000  195.5145
+ S960 - S640     0.0712     0.0000   85.3620
+ P960 - P640     0.0590     0.0004   27.7853
+R1280 - P640     0.0908     0.0001   47.6034
+ S960 - P640     0.0874     0.0001   49.0315
+ P960 - R960     0.0128     0.0016   14.5306
+R1280 - R960     0.0446     0.0004   29.7692
+ S960 - R960     0.0412     0.2500   78.4606
+ S960 - P960     0.0284     0.0001   76.3124 
+
+=== accuracy vs cost (Pareto over mean, ms_mean, J_frame ) ===
+         mean  ms_mean  J_frame    pareto
+exp                                      
+S640   0.2239    4.977    0.471  ON FRONT
+E0     0.1861    5.001    0.291  ON FRONT
+R960   0.2539    5.504    0.392  ON FRONT
+P640   0.2077    5.508    0.376  ON FRONT
+S960   0.2951    5.610    0.719  ON FRONT
+P960   0.2667    6.167    0.591  ON FRONT
+R1280  0.2985    6.608    0.567  ON FRONT 
+
+=== H1: resolution beats capacity / P2 head at equal latency ===
+  R960 - S640          diff=+0.0300  p_holm=0.0014  -> supports H1
+  R1280 - S960         diff=+0.0034  p_holm=0.0338  -> supports H1
+  R960 - P640          diff=+0.0462  p_holm=0.0014  -> supports H1
+  R1280 - P960         diff=+0.0318  p_holm=0.0014  -> supports H1
+  overall: H1 SUPPORTED

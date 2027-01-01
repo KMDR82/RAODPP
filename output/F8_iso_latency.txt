@@ -1,0 +1,32 @@
+cost = latency (ms) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 4.958-6.311 ms  (3 points: 4.87, 5.53, 6.42)
+capacity    covers 5.020-5.358 ms  (2 points: 5.02, 5.67)
+p2head      covers 5.529-5.935 ms  (2 points: 5.53, 6.25)
+
+resolution vs capacity  over 5.020-5.358 ms
+  mean difference (resolution - capacity) = -0.0326 [-0.0396, -0.0224]  p=0.0248
+  at the low end  (5.020): -0.0314
+  at the high end (5.358): -0.0339
+  -> ARM capacity ahead (practically relevant)
+
+resolution vs p2head  over 5.529-5.935 ms
+  mean difference (resolution - p2head) = +0.0343 [+0.0301, +0.0391]  p=0.0057
+  at the low end  (5.529): +0.0435
+  at the high end (5.935): +0.0237
+  -> ARM resolution ahead (practically relevant)
+
+capacity vs p2head: no overlapping latency range, not comparable
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j
+exp                               
+S640     0.2239   4.9773    0.4712
+E0       0.1863   5.0015    0.2913
+R960     0.2539   5.5039    0.3921
+P640     0.2077   5.5084    0.3764
+S960     0.2951   5.6096    0.7185
+P960     0.2667   6.1667    0.5904
+R1280    0.2985   6.6076    0.5665
+
+written: output/figdata/iso_latency_curve.csv

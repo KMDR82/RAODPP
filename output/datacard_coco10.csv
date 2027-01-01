@@ -1,0 +1,16 @@
+field,value
+Dataset,"COCO-2017 (10% labeled protocol, fold-1)"
+Role in study,Secondary benchmark (contribution K3)
+Source,Kaggle mirror awsaf49/coco-2017-dataset
+Labeled train images,11727
+Unlabeled gallery images,106560
+Eval images (val2017),5000
+Classes,80
+Labeled instances,85063
+Eval instances,36335
+Labeled fraction,0.0991
+Split mode,seeded_random(seed=42+fold1)
+GT isolation,quarantined; 4/4 audit passed
+Image size (training),640 (protocol v1.0)
+License / access,"COCO 2017, annotations CC BY 4.0"
+Split hash (labeled),cc7ca1e5f13d9e67bdf0e1d793e331c8...

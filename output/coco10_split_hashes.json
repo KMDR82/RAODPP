@@ -1,0 +1,11 @@
+{
+  "split_mode": "seeded_random(seed=42+fold1)",
+  "labeled": {
+    "n": 11727,
+    "sha256": "cc7ca1e5f13d9e67bdf0e1d793e331c88ce72732d2e1eaae6286dc142454eeff"
+  },
+  "unlabeled": {
+    "n": 106560,
+    "sha256": "fc73239eff28b5fb8cae3a79ed2744bf0fadf47a11b832c7163c41879f4ffb6c"
+  }
+}
