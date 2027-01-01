@@ -1,0 +1,8 @@
+# RAOD++ UAVDT (second dataset): convert_uavdt.py
+path: dataset/uavdt  # relative to the project root
+train: train/images
+val: val/images
+names:
+  0: car
+  1: truck
+  2: bus

@@ -1,0 +1,547 @@
+Command-line interface of every published script, as the code reports it.
+Scripts that build no parser are listed at the end; they take no arguments and
+start working the moment they are invoked.
+
+======================================================================
+accuracy_substitute.py
+----------------------
+usage: accuracy_substitute.py [-h] --metric-csv METRIC_CSV [--dataset DATASET]
+                              [--label LABEL] [--no-restrict] [--keep-stage]
+
+accuracy_substitute.py: rerun the iso-cost analysis with substituted accuracies.
+
+Keeps the cost columns and replaces mAP50_95 (and mAP50) with a revalidate.py output.
+Both legs run from one snapshot of output/runs.csv in staging trees, restricted by default
+to the runs the substitution covers. Writes output/figdata/iso_acc{base,sub}_<label>_<cost>.txt
+and prints their diff. Reads runs.csv only, so it is safe to run while training.
+
+    .venv/bin/python scripts/accuracy_substitute.py         --metric-csv output/figdata/revalidate_visdrone_best_maxdet1000.csv
+
+options:
+  -h, --help            show this help message and exit
+  --metric-csv METRIC_CSV
+                        a revalidate.py output carrying map50_95
+  --dataset DATASET
+  --label LABEL         name for the substituted leg (default: from the file
+                        name)
+  --no-restrict         keep runs the substitution does not cover (not
+                        advised)
+  --keep-stage
+
+======================================================================
+analyze_results.py
+------------------
+usage: analyze_results.py [-h] [--metric METRIC] [--dataset DATASET]
+                          [--study {v1,v2}]
+
+options:
+  -h, --help         show this help message and exit
+  --metric METRIC
+  --dataset DATASET
+  --study {v1,v2}
+
+======================================================================
+backfill_figdata.py
+-------------------
+usage: backfill_figdata.py [-h] [--exp EXP] [--dataset DATASET]
+                           [--imgsz IMGSZ] [--device DEVICE] [--skip-cocoeval]
+
+options:
+  -h, --help         show this help message and exit
+  --exp EXP
+  --dataset DATASET
+  --imgsz IMGSZ
+  --device DEVICE
+  --skip-cocoeval    fill only epochs/time/params (fast, no GPU)
+
+======================================================================
+backfill_size_bands.py
+----------------------
+usage: backfill_size_bands.py [-h] [--dataset {visdrone,uavdt}] [--dry-run]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset {visdrone,uavdt}
+  --dry-run
+
+======================================================================
+calibration_diagnosis.py
+------------------------
+usage: calibration_diagnosis.py [-h] [--exp EXP] [--min-conf MIN_CONF]
+
+options:
+  -h, --help           show this help message and exit
+  --exp EXP
+  --min-conf MIN_CONF
+
+======================================================================
+check_run_configs.py
+--------------------
+usage: check_run_configs.py [-h] [--runs RUNS RUNS] [--seed SEED]
+
+options:
+  -h, --help        show this help message and exit
+  --runs RUNS RUNS  two run directory names to compare
+  --seed SEED
+
+======================================================================
+convert_uavdt.py
+----------------
+usage: convert_uavdt.py [-h] [--scan] [--keep-vehicle]
+
+options:
+  -h, --help      show this help message and exit
+  --scan
+  --keep-vehicle  keep the mirror's extra 'vehicle' class as a 4th category
+
+======================================================================
+cost_repeatability.py
+---------------------
+usage: cost_repeatability.py [-h] [--root ROOT] [--dataset {visdrone,uavdt}]
+                             [--rounds ROUNDS] [--conditions CONDITIONS]
+                             [--idle-seconds IDLE_SECONDS] [--dry-run]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --dataset {visdrone,uavdt}
+  --rounds ROUNDS
+  --conditions CONDITIONS
+  --idle-seconds IDLE_SECONDS
+  --dry-run
+
+======================================================================
+dataloader_seed_check.py
+------------------------
+usage: dataloader_seed_check.py [-h] [--root ROOT]
+
+options:
+  -h, --help   show this help message and exit
+  --root ROOT
+
+======================================================================
+dominance_table.py
+------------------
+usage: dominance_table.py [-h] [--dataset {visdrone,uavdt,both}]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset {visdrone,uavdt,both}
+                        default: both, each to its own CSV
+
+======================================================================
+fig_dominance.py
+----------------
+usage: fig_dominance.py [-h] [--root ROOT] [--dataset DATASET] [--src SRC]
+                        [--out OUT]
+
+options:
+  -h, --help         show this help message and exit
+  --root ROOT
+  --dataset DATASET
+  --src SRC          dominance CSV; default is the per-condition stage output
+  --out OUT
+
+======================================================================
+fig_interp_stability.py
+-----------------------
+usage: fig_interp_stability.py [-h] [--root ROOT] [--dataset DATASET]
+                               [--out OUT]
+
+options:
+  -h, --help         show this help message and exit
+  --root ROOT
+  --dataset DATASET
+  --out OUT
+
+======================================================================
+fig_stage_breakdown.py
+----------------------
+usage: fig_stage_breakdown.py [-h] [--root ROOT] [--dataset DATASET]
+                              [--out OUT]
+
+options:
+  -h, --help         show this help message and exit
+  --root ROOT
+  --dataset DATASET
+  --out OUT
+
+======================================================================
+finalize_runs.py
+----------------
+usage: finalize_runs.py [-h] [--runs [RUNS ...]] [--dry-run]
+                        [--dataset {visdrone,uavdt}]
+
+options:
+  -h, --help            show this help message and exit
+  --runs [RUNS ...]
+  --dry-run
+  --dataset {visdrone,uavdt}
+
+======================================================================
+holm_table.py
+-------------
+usage: holm_table.py [-h] [--dataset {visdrone,uavdt,both}]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset {visdrone,uavdt,both}
+
+======================================================================
+interp_stability.py
+-------------------
+usage: interp_stability.py [-h] [--root ROOT] [--dataset {visdrone,uavdt}]
+                           [--cost {latency,energy,energy_marginal}]
+                           [--grid GRID] [--overlap {common,per-seed}]
+                           [--acc-col ACC_COL] [--cost-col COST_COL]
+                           [--cond-col COND_COL] [--seed-col SEED_COL]
+                           [--dataset-col DATASET_COL]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --dataset {visdrone,uavdt}
+  --cost {latency,energy,energy_marginal}
+  --grid GRID           grid points for the reported comparison
+  --overlap {common,per-seed}
+                        common: the interval every seed shares (as in the iso-
+                        cost tables). per-seed: each seed over its own.
+  --acc-col ACC_COL
+  --cost-col COST_COL
+  --cond-col COND_COL
+  --seed-col SEED_COL
+  --dataset-col DATASET_COL
+
+======================================================================
+iso_analysis.py
+---------------
+usage: iso_analysis.py [-h] [--cost {latency,energy,energy_marginal}]
+                       [--metric METRIC] [--dataset DATASET]
+
+options:
+  -h, --help            show this help message and exit
+  --cost {latency,energy,energy_marginal}
+  --metric METRIC
+  --dataset DATASET
+
+======================================================================
+make_figures.py
+---------------
+usage: make_figures.py [-h]
+                       [--only [{budget,umap,curves,sizebands,pareto,confound,resolution,enrichment,conf,retrieval,iso} ...]]
+
+options:
+  -h, --help            show this help message and exit
+  --only [{budget,umap,curves,sizebands,pareto,confound,resolution,enrichment,conf,retrieval,iso} ...]
+
+======================================================================
+make_graphical_abstract.py
+--------------------------
+usage: make_graphical_abstract.py [-h] [--dataset DATASET]
+
+options:
+  -h, --help         show this help message and exit
+  --dataset DATASET
+
+======================================================================
+make_overleaf_package.py
+------------------------
+usage: make_overleaf_package.py [-h] [--root ROOT] [--tex TEX] [--out OUT]
+                                [--fig-dir FIG_DIR] [--dry-run]
+
+options:
+  -h, --help         show this help message and exit
+  --root ROOT
+  --tex TEX
+  --out OUT
+  --fig-dir FIG_DIR
+  --dry-run
+
+======================================================================
+make_qualitative.py
+-------------------
+usage: make_qualitative.py [-h] [--n N] [--conf CONF] [--dry-run]
+
+options:
+  -h, --help   show this help message and exit
+  --n N        number of frames
+  --conf CONF
+  --dry-run
+
+======================================================================
+measure_cost_only.py
+--------------------
+usage: measure_cost_only.py [-h] [--runs [RUNS ...]] [--exp EXP] --imgsz IMGSZ
+                            [--device DEVICE] [--dataset {visdrone,uavdt}]
+                            [--idle-seconds IDLE_SECONDS] [--no-idle]
+
+options:
+  -h, --help            show this help message and exit
+  --runs [RUNS ...]
+  --exp EXP
+  --imgsz IMGSZ
+  --device DEVICE
+  --dataset {visdrone,uavdt}
+  --idle-seconds IDLE_SECONDS
+                        window for the idle-power measurement taken before the
+                        runs
+  --no-idle             skip the idle measurement; marginal energy is then
+                        unavailable
+
+======================================================================
+per_seed_table.py
+-----------------
+usage: per_seed_table.py [-h] [--dataset DATASET]
+
+options:
+  -h, --help         show this help message and exit
+  --dataset DATASET
+
+======================================================================
+percond_cost.py
+---------------
+usage: percond_cost.py [-h] [--dataset DATASET] [--keep-stage]
+
+options:
+  -h, --help         show this help message and exit
+  --dataset DATASET
+  --keep-stage
+
+======================================================================
+r21_analysis.py
+---------------
+usage: r21_analysis.py [-h] [--dataset DATASET] [--conditions CONDITIONS]
+                       [--metric METRIC]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset DATASET
+  --conditions CONDITIONS
+  --metric METRIC
+
+======================================================================
+rebuild_outputs.py
+------------------
+usage: rebuild_outputs.py [-h] [--dataset DATASET] [--skip-figures]
+
+options:
+  -h, --help         show this help message and exit
+  --dataset DATASET
+  --skip-figures
+
+======================================================================
+relink_uavdt.py
+---------------
+usage: relink_uavdt.py [-h] [--root ROOT] [--dry-run]
+
+options:
+  -h, --help   show this help message and exit
+  --root ROOT
+  --dry-run
+
+======================================================================
+remeasure_new_costs.py
+----------------------
+usage: remeasure_new_costs.py [-h] [--dataset DATASET]
+                              [--idle-seconds IDLE_SECONDS] [--write]
+
+remeasure_new_costs.py: measure new runs' cost with the dedicated instrument.
+
+Training-time latency and power are taken while workers and the CUDA context are still
+shutting down, so they do not match a dedicated measure_cost_only.py pass. This selects
+rows of the eleven iso-cost conditions with empty idle_w (never covered by the dedicated
+pass, which is the only writer of idle_w), and measures them with measure_cost_only.py,
+one invocation per input size. That tool writes into output/runs.csv; the table is first
+backed up to output/runs_single_pass_cost.csv and the changes are reported. Rows that
+already have idle_w are not selected and stay unchanged.
+
+Run from the project root, with the GPU free and no training running:
+
+    .venv/bin/python scripts/remeasure_new_costs.py            # show the plan
+    .venv/bin/python scripts/remeasure_new_costs.py --write    # measure
+
+options:
+  -h, --help            show this help message and exit
+  --dataset DATASET
+  --idle-seconds IDLE_SECONDS
+  --write               actually measure; without it only the plan is printed
+
+======================================================================
+remeasure_substitute.py
+-----------------------
+usage: remeasure_substitute.py [-h] [--repeat-csv REPEAT_CSV]
+                               [--dataset DATASET] [--keep-stage]
+
+remeasure_substitute.py: rerun the iso-cost comparisons with costs rebuilt from the re-measurement.
+
+Robustness check. Accuracies are untouched. Each condition's ms_mean, power_w and idle_w
+are scaled by the ratio of re-measured to published value; iso_analysis.py then runs on the
+published runs.csv and on the rescaled copy in output/remeasure_stage/ (kept with
+--keep-stage), and the outputs are diffed per cost axis. Writes
+output/figdata/iso_{published,remeasured}_<cost>.txt. The real runs.csv is not modified.
+
+    .venv/bin/python scripts/remeasure_substitute.py
+
+options:
+  -h, --help            show this help message and exit
+  --repeat-csv REPEAT_CSV
+  --dataset DATASET
+  --keep-stage
+
+======================================================================
+revalidate.py
+-------------
+usage: revalidate.py [-h] [--root ROOT] [--dataset {visdrone,uavdt}]
+                     [--weights {best,last}] [--max-det MAX_DET] [--census]
+                     [--only ONLY]
+
+options:
+  -h, --help            show this help message and exit
+  --root ROOT
+  --dataset {visdrone,uavdt}
+  --weights {best,last}
+  --max-det MAX_DET
+  --census              count validation images that reach 300 detections at a
+                        cap of 1000
+  --only ONLY           comma-separated conditions, e.g. E0,R1536
+
+======================================================================
+stage_breakdown.py
+------------------
+usage: stage_breakdown.py [-h] --exp EXP --imgsz IMGSZ
+                          [--dataset {visdrone,uavdt}] [--conf CONF]
+
+options:
+  -h, --help            show this help message and exit
+  --exp EXP
+  --imgsz IMGSZ
+  --dataset {visdrone,uavdt}
+  --conf CONF           low threshold: NMS cost scales with the candidates it
+                        must sort
+
+======================================================================
+stratified_r21.py
+-----------------
+usage: stratified_r21.py [-h] [--dataset DATASET] [--data-yaml DATA_YAML]
+                         [--conditions CONDITIONS] [--seeds SEEDS]
+                         [--max-det MAX_DET] [--weights {best,last}]
+                         [--device DEVICE] [--no-label-count] [--no-full]
+                         [--dry-run]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset DATASET
+  --data-yaml DATA_YAML
+  --conditions CONDITIONS
+  --seeds SEEDS
+  --max-det MAX_DET
+  --weights {best,last}
+  --device DEVICE
+  --no-label-count
+  --no-full             skip the full-set control (not recommended)
+  --dry-run             build the strata and print the plan, touch no GPU
+
+======================================================================
+thermal_diag.py
+---------------
+usage: thermal_diag.py [-h] [--cool-min COOL_MIN] [--heat-min HEAT_MIN]
+                       [--skip-heat]
+
+thermal_diag.py: test whether GPU thermal state or a resident CUDA context explains cost drift.
+
+Runs one cost_repeatability.py round on a cool, idle card and one after a heating load,
+sampling temperature, clocks, power, memory, throttle reasons and CUDA processes.
+H1: a hot card raises the idle floor and limits clocks. H2: a resident context holds a ~40 W idle.
+Writes output/logs/thermal_diag_{samples,procs}.csv and output/figdata/thermal_diag_visdrone.csv.
+output/runs.csv is backed up and restored by cost_repeatability.py.
+
+    nohup setsid .venv/bin/python scripts/thermal_diag.py         > output/logs/thermal_diag.log 2>&1 &
+
+options:
+  -h, --help           show this help message and exit
+  --cool-min COOL_MIN  minutes to wait before the cold measurement
+  --heat-min HEAT_MIN  maximum minutes of heating
+  --skip-heat          run the cold phase only
+
+======================================================================
+train_e0.py
+-----------
+usage: train_e0.py [-h] [--seeds [SEEDS ...]]
+
+options:
+  -h, --help           show this help message and exit
+  --seeds [SEEDS ...]
+
+======================================================================
+train_resolution.py
+-------------------
+usage: train_resolution.py [-h] [--conditions [CONDITIONS ...]]
+                           [--seeds [SEEDS ...]] [--dataset {visdrone,uavdt}]
+                           [--workers WORKERS] [--deterministic {true,false}]
+
+options:
+  -h, --help            show this help message and exit
+  --conditions [CONDITIONS ...]
+  --seeds [SEEDS ...]
+  --dataset {visdrone,uavdt}
+  --workers WORKERS     dataloader workers; 0 restores the seed effect that
+                        multi-worker loading suppresses on UAVDT
+  --deterministic {true,false}
+                        false lifts the seed suppression seen on UAVDT with
+                        yolov8s
+
+======================================================================
+train_scratch.py
+----------------
+usage: train_scratch.py [-h] [--conditions [CONDITIONS ...]]
+                        [--seeds [SEEDS ...]] [--source-map SOURCE_MAP]
+
+options:
+  -h, --help            show this help message and exit
+  --conditions [CONDITIONS ...]
+  --seeds [SEEDS ...]
+  --source-map SOURCE_MAP
+                        extra condition:source pairs, e.g. F5b15:E5b15
+
+======================================================================
+train_treatments.py
+-------------------
+usage: train_treatments.py [-h] [--conditions [CONDITIONS ...]]
+                           [--seeds [SEEDS ...]]
+
+options:
+  -h, --help            show this help message and exit
+  --conditions [CONDITIONS ...]
+  --seeds [SEEDS ...]
+
+======================================================================
+upaste.py
+---------
+usage: upaste.py [-h] --mode {gate,E2,E3,E4,E5} [--seeds [SEEDS ...]]
+                 [--no-blend] [--samples SAMPLES] [--budget BUDGET]
+                 [--tag TAG]
+
+options:
+  -h, --help            show this help message and exit
+  --mode {gate,E2,E3,E4,E5}
+  --seeds [SEEDS ...]
+  --no-blend
+  --samples SAMPLES
+  --budget BUDGET
+  --tag TAG
+
+======================================================================
+No argument parser, not executed by the probe
+  audit_uavdt_classes.py
+  center_and_retrieve.py
+  collect_model_info.py
+  diag_w8.py
+  embed_and_retrieve.py
+  fig_cost_reliability.py
+  figdata.py
+  gate_calibration.py
+  res_sweep.py
+  retrieve.py
+  status.py
+  status_v28.py
+  verify_figures.py
