@@ -1,0 +1,33 @@
+# the environment
+.venv/
+
+# training output: run directories and checkpoints are not published
+model/
+runs/
+runs_abandoned/
+
+# the images themselves, which their own authors distribute
+dataset/visdrone/
+dataset/uavdt/
+dataset/uavdt_raw/
+dataset/embeddings/
+dataset/crops/
+
+# pretrained starting weights, fetched by the training library on first use
+*.pt
+
+# raw per-detection dumps: the input a figure was computed from, not its data
+output/figdata/pr_curves.csv
+output/figdata/predictions_*.csv
+output/figdata/train_predictions_*.csv
+
+# build and editor leftovers
+__pycache__/
+*.pyc
+*.bak
+*.bak-*
+*:Zone.Identifier
+
+# backups the scripts write next to the run table
+output/runs.csv.prev
+output/runs.csv.repeatability_backup
