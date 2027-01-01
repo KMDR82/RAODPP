@@ -1,0 +1,12 @@
+comparison,metric,n_seeds,E1_mean,E0_mean,diff_mean,diff_std,ci_low,ci_high,shapiro_p,normality_ok,p_ttest,p_wilcoxon,p_primary,primary_test,cohens_d,cliffs_delta,E2_mean,E3_mean,E4_mean,E5_mean,note
+E1 - E0,mAP50_95,10,0.183871,0.186287,-0.002416,0.000749,-0.002857,-0.001978,0.463904,True,3e-06,0.001953,3e-06,paired t,-3.227091,-0.76,,,,,"exploratory, not Holm-corrected"
+E2 - E0,mAP50_95,10,,0.186287,-0.002526,0.000777,-0.002978,-0.002068,0.816831,True,3e-06,0.001953,3e-06,paired t,-3.251138,-0.82,0.183761,,,,"exploratory, not Holm-corrected"
+E3 - E0,mAP50_95,10,,0.186287,-0.001797,0.000811,-0.002247,-0.001308,0.090224,True,6.3e-05,0.001953,6.3e-05,paired t,-2.216096,-0.6,,0.18449,,,"exploratory, not Holm-corrected"
+E4 - E0,mAP50_95,10,,0.186287,-0.001759,0.001164,-0.002404,-0.001076,0.059493,True,0.001001,0.001953,0.001001,paired t,-1.511705,-0.6,,,0.184528,,"exploratory, not Holm-corrected"
+E5 - E0,mAP50_95,10,,0.186287,-0.001409,0.001113,-0.002046,-0.000759,0.979086,True,0.003099,0.005859,0.003099,paired t,-1.265696,-0.4,,,,0.184878,"exploratory, not Holm-corrected"
+E2 - E1,mAP50_95,10,0.183871,,-0.000111,0.000255,-0.000263,3.3e-05,0.990211,True,0.203995,0.232422,0.203995,paired t,-0.433121,-0.06,0.183761,,,,"exploratory, not Holm-corrected"
+E3 - E1,mAP50_95,10,0.183871,,0.000619,0.000526,0.000325,0.000939,0.564495,True,0.004758,0.005859,0.004758,paired t,1.176922,0.28,,0.18449,,,"exploratory, not Holm-corrected"
+E4 - E1,mAP50_95,10,0.183871,,0.000657,0.000751,0.000241,0.001111,0.251107,True,0.021869,0.037109,0.021869,paired t,0.874929,0.28,,,0.184528,,"exploratory, not Holm-corrected"
+E3 - E2,mAP50_95,10,,,0.000729,0.000561,0.000402,0.001056,0.962076,True,0.002643,0.003906,0.002643,paired t,1.299235,0.34,0.183761,0.18449,,,"exploratory, not Holm-corrected"
+E4 - E2,mAP50_95,10,,,0.000767,0.000743,0.00035,0.001206,0.405585,True,0.009768,0.013672,0.009768,paired t,1.032322,0.34,0.183761,,0.184528,,"exploratory, not Holm-corrected"
+E5 - E4,mAP50_95,10,,,0.00035,0.000557,1.7e-05,0.000675,0.948963,True,0.078292,0.083984,0.078292,paired t,0.628046,0.14,,,0.184528,0.184878,"exploratory, not Holm-corrected"

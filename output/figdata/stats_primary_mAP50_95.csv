@@ -1,0 +1,5 @@
+comparison,metric,n_seeds,E5_mean,E1_mean,diff_mean,diff_std,ci_low,ci_high,shapiro_p,normality_ok,p_ttest,p_wilcoxon,p_primary,primary_test,cohens_d,cliffs_delta,E2_mean,E3_mean,E4_mean,p_holm,significant,practically_relevant,verdict
+E5 - E1,mAP50_95,10,0.184878,0.183871,0.001007,0.000768,0.000573,0.001465,0.27639,True,0.0025,0.003906,0.0025,paired t,1.310972,0.36,,,,0.008928,True,False,detectable but practically negligible
+E5 - E2,mAP50_95,10,0.184878,,0.001117,0.000837,0.000632,0.001602,0.591122,True,0.002232,0.003906,0.002232,paired t,1.335183,0.44,0.183761,,,0.008928,True,False,detectable but practically negligible
+E5 - E3,mAP50_95,10,0.184878,,0.000388,0.000494,8.5e-05,0.000661,0.671046,True,0.034655,0.048828,0.034655,paired t,0.786106,0.18,,0.18449,,0.069311,False,False,no detectable difference
+E4 - E3,mAP50_95,10,,,3.8e-05,0.000512,-0.000252,0.000339,0.30006,True,0.817797,0.845703,0.817797,paired t,0.075016,0.08,,0.18449,0.184528,0.817797,False,False,no detectable difference

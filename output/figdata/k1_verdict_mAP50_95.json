@@ -1,0 +1,9 @@
+{
+  "metric": "mAP50_95",
+  "per_control": {
+    "E1": false,
+    "E2": false,
+    "E3": false
+  },
+  "overall": false
+}

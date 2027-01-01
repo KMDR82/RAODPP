@@ -1,0 +1,4 @@
+cost,arm_a,arm_b,comparable,overlap_lo,overlap_hi,n_seeds,diff_mean,diff_sd,cohen_d,ci_lo,ci_hi,p_raw,practical
+latency,resolution,capacity,0,5.017030627292115,4.86380400962662,3,,,,,,,
+latency,resolution,capacity_mixed,1,5.017030627292115,5.278445242205635,3,-0.024459473516448078,0.014075641657744258,-1.737716411883131,-0.03866904480833958,-0.010521697979340832,0.09493016127853184,1.0
+latency,capacity,capacity_mixed,0,4.972005795978475,4.86380400962662,3,,,,,,,

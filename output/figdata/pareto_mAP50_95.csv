@@ -1,0 +1,2 @@
+exp,mean,std,min,max,n,ms_mean,fps,power_w,imgsz,J_frame,delta_vs_E0,pareto
+E0,0.1863,0.0015,0.1847,0.19,10,5.001,200.244,58.265,640.0,0.291,0.0,ON FRONT

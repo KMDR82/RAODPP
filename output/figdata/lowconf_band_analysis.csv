@@ -1,0 +1,7 @@
+quantity,value
+images analysed,1500.0
+confident detections (conf >= tau),143035.0
+low-confidence band detections,42362.0
+band detections matching a GT object (IoU>=0.5),9097.0
+band precision (share hitting real objects),0.2147
+GT objects recovered ONLY by the band,2936.0

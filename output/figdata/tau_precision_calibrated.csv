@@ -1,0 +1,11 @@
+class_id,class_name,tau_low,tau_high,n_det
+0,pedestrian,0.309,0.611,46253
+1,people,0.244,0.75,13488
+2,bicycle,0.322,0.65,5205
+3,car,0.338,0.703,74919
+4,van,0.304,0.722,3542
+5,truck,0.283,0.711,5203
+6,tricycle,0.325,0.727,5451
+7,awning-tricycle,0.464,0.799,2434
+8,bus,0.307,0.704,815
+9,motor,0.329,0.716,27389
