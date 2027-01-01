@@ -1,0 +1,8 @@
+field,value
+query crops (all seeds),"1,269,025"
+query crops per seed (mean),"126,902"
+gallery crops,"47,082"
+gallery images,1610
+context margin alpha,0.2
+crop size,224
+band definition,precision 0.5 -> 0.9

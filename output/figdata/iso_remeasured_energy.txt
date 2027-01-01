@@ -1,0 +1,60 @@
+WARNING: ['E1', 'E2', 'E3', 'E4', 'E5', 'F3', 'F5', 'F5b15', 'F5b30'] appear in runs.csv for this dataset but belong to no arm, so they take part in no comparison. Add them to ARMS or ignore deliberately.
+cost = energy (J/frame) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 0.296-0.558 J/frame  (3 points: 0.29, 0.39, 0.56)  [E0, R1280, R1536, R960]
+capacity    covers 0.296-1.226 J/frame  (4 points: 0.29, 0.46, 0.84, 1.27)  [E0, L640, M640, S640]
+capacity_mixed covers 0.461-1.038 J/frame  (3 points: 0.46, 0.69, 1.07)  [S1280, S640, S960]
+p2head      covers 0.416-0.575 J/frame  (2 points: 0.40, 0.59)  [P640, P960]
+
+resolution vs capacity  over 0.296-0.558 J/frame
+  mean difference (resolution - capacity) = +0.0448 [+0.0430, +0.0463]  p=0.0004
+  at the low end  (0.296): +0.0013
+  at the high end (0.558): +0.0658
+  -> ARM resolution ahead (practically relevant)
+
+resolution vs capacity_mixed  over 0.461-0.558 J/frame
+  mean difference (resolution - capacity_mixed) = +0.0450 [+0.0435, +0.0469]  p=0.0005
+  at the low end  (0.461): +0.0483
+  at the high end (0.558): +0.0413
+  -> ARM resolution ahead (practically relevant)
+
+resolution vs p2head  over 0.416-0.558 J/frame
+  mean difference (resolution - p2head) = +0.0468 [+0.0444, +0.0493]  p=0.0009
+  at the low end  (0.416): +0.0541
+  at the high end (0.558): +0.0391
+  -> ARM resolution ahead (practically relevant)
+
+capacity vs capacity_mixed  over 0.461-1.038 J/frame
+  mean difference (capacity - capacity_mixed) = -0.0486 [-0.0499, -0.0472]  p=0.0003
+  at the low end  (0.461): -0.0018
+  at the high end (1.038): -0.0741
+  -> ARM capacity_mixed ahead (practically relevant)
+
+capacity vs p2head  over 0.416-0.575 J/frame
+  mean difference (capacity - p2head) = -0.0107 [-0.0129, -0.0094]  p=0.0111
+  at the low end  (0.416): +0.0055
+  at the high end (0.575): -0.0311
+  -> ARM p2head ahead (practically relevant)
+
+capacity_mixed vs p2head  over 0.461-0.575 J/frame
+  mean difference (capacity_mixed - p2head) = -0.0008 [-0.0033, +0.0021]  p=0.6764
+  at the low end  (0.461): +0.0013
+  at the high end (0.575): -0.0028
+  -> ARM p2head ahead (below the 0.005 floor)
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j  energy_marginal_j
+exp                                                  
+S640     0.2239   4.8028    0.4528             0.2506
+E0       0.1863   4.8097    0.2937             0.0912
+R960     0.2539   5.1328    0.3737             0.1553
+S960     0.2951   5.1653    0.6853             0.4655
+P640     0.2077   5.5389    0.4094             0.1762
+M640     0.2513   5.8051    0.8239             0.5795
+P960     0.2667   5.9612    0.5832             0.3295
+R1280    0.2985   6.4430    0.5612             0.2870
+S1280    0.3360   7.1329    1.0603             0.7568
+R1536    0.3251   7.1599    0.7784             0.4716
+L640     0.2672   7.3997    1.2409             0.9294
+
+written: output/remeasure_stage/output/figdata/iso_visdrone_energy_curve.csv

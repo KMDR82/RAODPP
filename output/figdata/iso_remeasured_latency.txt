@@ -1,0 +1,60 @@
+WARNING: ['E1', 'E2', 'E3', 'E4', 'E5', 'F3', 'F5', 'F5b15', 'F5b30'] appear in runs.csv for this dataset but belong to no arm, so they take part in no comparison. Add them to ARMS or ignore deliberately.
+cost = latency (ms) | metric = mAP50_95 | seeds = [42, 123, 2024]
+
+resolution  covers 4.896-6.436 ms  (3 points: 4.79, 5.18, 6.44)  [E0, R1280, R1536, R960]
+capacity    covers 4.788-7.373 ms  (4 points: 4.79, 4.89, 5.77, 7.43)  [E0, L640, M640, S640]
+capacity_mixed covers 4.888-7.077 ms  (3 points: 4.89, 5.23, 7.11)  [S1280, S640, S960]
+p2head      covers 5.609-5.912 ms  (2 points: 5.49, 5.91)  [P640, P960]
+
+resolution vs capacity  over 4.896-6.436 ms
+  mean difference (resolution - capacity) = +0.0276 [+0.0219, +0.0387]  p=0.0388
+  at the low end  (4.896): -0.0112
+  at the high end (6.436): +0.0407
+  -> ARM resolution ahead (practically relevant)
+
+resolution vs capacity_mixed  over 4.896-6.436 ms
+  mean difference (resolution - capacity_mixed) = -0.0322 [-0.0355, -0.0302]  p=0.0027
+  at the low end  (4.896): -0.0411
+  at the high end (6.436): -0.0232
+  -> ARM capacity_mixed ahead (practically relevant)
+
+resolution vs p2head  over 5.609-5.912 ms
+  mean difference (resolution - p2head) = +0.0368 [+0.0286, +0.0448]  p=0.0157
+  at the low end  (5.609): +0.0527
+  at the high end (5.912): +0.0208
+  -> ARM resolution ahead (practically relevant)
+
+capacity vs capacity_mixed  over 4.888-7.077 ms
+  mean difference (capacity - capacity_mixed) = -0.0617 [-0.0721, -0.0564]  p=0.0072
+  at the low end  (4.888): -0.0280
+  at the high end (7.077): -0.0708
+  -> ARM capacity_mixed ahead (practically relevant)
+
+capacity vs p2head  over 5.609-5.912 ms
+  mean difference (capacity - p2head) = +0.0093 [+0.0022, +0.0211]  p=0.2553
+  at the low end  (5.609): +0.0247
+  at the high end (5.912): -0.0072
+  -> ARM capacity ahead (practically relevant)
+
+capacity_mixed vs p2head  over 5.609-5.912 ms
+  mean difference (capacity_mixed - p2head) = +0.0689 [+0.0613, +0.0766]  p=0.0041
+  at the low end  (5.609): +0.0869
+  at the high end (5.912): +0.0509
+  -> ARM capacity_mixed ahead (practically relevant)
+
+=== conditions (mean over seeds) ===
+       mAP50_95  ms_mean  energy_j  energy_marginal_j
+exp                                                  
+S640     0.2239   4.8028    0.4528             0.2506
+E0       0.1863   4.8097    0.2937             0.0912
+R960     0.2539   5.1328    0.3737             0.1553
+S960     0.2951   5.1653    0.6853             0.4655
+P640     0.2077   5.5389    0.4094             0.1762
+M640     0.2513   5.8051    0.8239             0.5795
+P960     0.2667   5.9612    0.5832             0.3295
+R1280    0.2985   6.4430    0.5612             0.2870
+S1280    0.3360   7.1329    1.0603             0.7568
+R1536    0.3251   7.1599    0.7784             0.4716
+L640     0.2672   7.3997    1.2409             0.9294
+
+written: output/remeasure_stage/output/figdata/iso_visdrone_latency_curve.csv

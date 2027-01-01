@@ -1,0 +1,4 @@
+option,crops,note,storage_GB,clip_minutes
+A: seed-matched (each seed mines its own),1614101.0,most rigorous; 10x CLIP + storage,24.21,201.8
+B: single mining model (seed 42),161410.1,cheapest; enrichment tied to one seed,2.42,20.2
+C: consensus across seeds,161410.1,"one crop set, robust; needs cross-model box matching",2.42,20.2
