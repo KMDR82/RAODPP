@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# run_seeds_v28.sh: extend every VisDrone condition to five seeds (protocol v2.8).
+# run_seeds_v28.sh: extend every VisDrone condition to five seeds.
 #
 # Adds seeds 7 and 11 to the ten conditions that have three, bringing each to five.
 # The baseline E0 already has ten; its five-seed subset is 42, 123, 2024, 7, 11, the
